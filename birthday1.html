@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday</title>
+
+    <script>
+        let bdayInput = window.prompt("Enter your birthday (example: 3/7/2000)", "");
+        let output;
+
+        let bday = new Date(bdayInput);
+
+        if (!isNaN(bday.getTime())) {
+
+            // arrays for weekday names
+            let weekdays = [
+                "Sunday", "Monday", "Tuesday",
+                "Wednesday", "Thursday", "Friday", "Saturday"
+            ];
+
+            let dayName = weekdays[bday.getDay()];
+            let month = bday.getMonth();
+
+            // color based on month
+            if (month <= 5) {
+                output = `<p style="color:green;">You were born on a ${dayName}.</p>`;
+            } else {
+                output = `<p style="color:orange;">You were born on a ${dayName}.</p>`;
+            }
+
+            let today = new Date();
+            if (bday.getTime() > today.getTime()) {
+                output += `<p>Easy there, Marty McFly. You can't pick a birthday that hasn't happened yet.</p>`;
+            }
+
+        } else {
+            output = "Please enter a valid date. Refresh the page and try again.";
+        }
+
+        document.write(output);
+    </script>
+</head>
+<body>
+</body>
+</html>

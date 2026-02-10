@@ -1,0 +1,28 @@
+<script>
+    let answer = window.prompt("What is the sum of 6 + 7?", "");
+
+    // If user clicks cancel or leaves it empty
+    if (answer === null || answer === "") {
+        document.write("Cmon! Give it a try:) ");
+    }
+    // If the input is NOT a number
+    else if (isNaN(answer)) {
+        document.write("Please type in a number!");
+    }
+    else {
+        answer = Number(answer);
+
+        // Correct answer
+        if (answer === 13) {
+            document.write("Correct!");
+        }
+        // Within one of the correct answer
+        else if (answer === 12 || answer === 14) {
+            document.write("So close! Try again.");
+        }
+        // Any other number
+        else {
+            document.write("Incorrect. Please try again.");
+        }
+    }
+</script>

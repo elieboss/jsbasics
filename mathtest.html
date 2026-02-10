@@ -1,0 +1,29 @@
+<script>
+    // Ask the user the question
+    let answer = window.prompt("What is the sum of 3 + 3?", "");
+
+    // If user clicks Cancel or leaves it empty
+    if (answer === null || answer === "") {
+        document.write("You can do it! Give it a try 🙂");
+    }
+    // If the input is NOT a number
+    else if (isNaN(answer)) {
+        document.write("Please type in a number!");
+    }
+    else {
+        answer = Number(answer);
+
+        // Correct answer
+        if (answer === 6) {
+            document.write("Correct!");
+        }
+        // Within one of the correct answer
+        else if (answer === 5 || answer === 7) {
+            document.write("Very close! Try again.");
+        }
+        // Any other number
+        else {
+            document.write("Incorrect. Please try again.");
+        }
+    }
+</script>

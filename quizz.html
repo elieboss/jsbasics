@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Competition Date</title>
+
+  <script>
+
+let studentStr = window.prompt(
+      "Type in the number of students in your high school:",
+      ""
+    );
+
+    let students = parseInt(studentStr);
+
+    //Check: if it's not a number, let the user know and suggest reloading
+    if (isNaN(students)) {
+      document.write(
+        "Your input is not a number. Please reload the page to try again."
+      );
+    } else {
+      let group;
+      let month; // 1-12
+      let day;   // 1-31
+
+      if (students < 500) {
+        group = "A";
+        month = 3;
+        day = 1;
+      } else if (students <= 1000) {
+        group = "B";
+        month = 4;
+        day = 5;
+      } else {
+        group = "C";
+        month = 4;
+        day = 30;
+      }
+
+
+
+
+
+   let today = new Date();
+      let thisYear = today.getFullYear();
+
+      let weekDays = [
+        "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"
+      ];
+
+      // Print the main message along with a bulleted list of the next 3 competition dates.
+      document.write(
+        `With ${students} students, your school belongs to Group ${group}. ` +
+        `The next three competitions are scheduled on`
+      );
+
+      document.write("<ul>");
+
+      for (let y = thisYear; y <= thisYear + 2; y++) {
+        // Create date from a date string like '4/5/2026'
+        let dateStr = month + "/" + day + "/" + y;
+        let compDate = new Date(dateStr);
+
+        // Get weekday number and use it to get weekday name
+        let wkNum = compDate.getDay();
+        let wkName = weekDays[wkNum];
+
+        document.write(`<li>${dateStr} (${wkName}).</li>`);
+      }
+
+      document.write("</ul>");
+    }
+
+
+
+
+
+
+
+
+/* 1) Prompting the User for Input
+let studentStr = window.prompt(
+  "Type in the number of students in your high school:",
+  ""
+);
+
+
+What it does: This line shows a dialog box where the user can type in the number of students. The input is stored as a string in studentStr.
+
+2) Converting the Input to a Number
+let students = parseInt(studentStr);
+
+
+What it does: This line attempts to convert the string studentStr into an integer. If the user typed a number like "670", it becomes the number 670. If the input is not a number, students will become NaN (Not-a-Number).
+
+3) Validating the Input
+if (isNaN(students)) {
+  document.write(
+    "Your input is not a number. Please reload the page to try again."
+  );
+}
+
+
+What it does: This checks if students is NaN. If it is, it means the user didn’t enter a valid number. The script then displays a message prompting them to reload the page and try again.
+
+4) Determining the School Group and Competition Date
+let group;
+let month;
+let day;
+
+if (students < 500) {
+  group = "A";
+  month = 3;
+  day = 1;
+} else if (students <= 1000) {
+  group = "B";
+  month = 4;
+  day = 5;
+} else {
+  group = "C";
+  month = 4;
+  day = 30;
+}
+
+
+What it does:
+
+It first initializes variables for group, month, and day.
+
+Then it checks the number of students and assigns the correct group and competition date:
+
+If fewer than 500, it’s Group A, and the date is March 1.
+
+If between 500 and 1000, it’s Group B, and the date is April 5.
+
+If more than 1000, it’s Group C, and the date is April 30.
+
+5) Calculating the Weekday of the Competition Date
+let today = new Date();
+let thisYear = today.getFullYear();
+
+let weekDays = [
+  "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"
+];
+
+
+What it does:
+
+new Date() gets the current date and time.
+
+getFullYear() gets the current year (e.g., 2026).
+
+weekDays is an array of weekday names, so that you can convert a numeric day of the week into a readable name.
+
+6) Finding the Weekday for the Competition Date
+let dateStr = month + "/" + day + "/" + thisYear;
+let compDate = new Date(dateStr);
+let wkNum = compDate.getDay();
+let wkName = weekDays[wkNum];
+
+
+What it does:
+
+dateStr combines the month, day, and year into a date string (e.g., "4/5/2026").
+
+new Date(dateStr) converts that string into a Date object.
+
+getDay() returns a number from 0 (Sunday) to 6 (Saturday).
+
+wkName looks up the name of the weekday using that number.
+
+7) Displaying the Results
+document.write(
+  `With ${students} students, your school belongs
+
+“기분 좋은”
+
+Absolutely, let's continue from where we left off!
+
+7) Displaying the Results (continued)
+document.write(
+  `With ${students} students, your school belongs to Group ${group}. Your competition is scheduled on ${month}/${day}/${thisYear} (${wkName}).`
+);
+
+
+What it does:
+
+This line prints a message that includes the number of students, the group (A, B, or C), and the competition date along with the weekday name. For example, it might say: “With 670 students, your school belongs to Group B. Your competition is scheduled on 4/5/2026 (Sunday).”
+
+8) Displaying the Next Three Years of Competition Dates
+document.write("<ul>");
+for (let y = thisYear; y <= thisYear + 2; y++) {
+  let futureDateStr = month + "/" + day + "/" + y;
+  let futureCompDate = new Date(futureDateStr);
+
+  let futureWkNum = futureCompDate.getDay();
+  let futureWkName = weekDays[futureWkNum];
+
+  document.write(`<li>${futureDateStr} (${futureWkName}).</li>`);
+}
+document.write("</ul>");
+
+
+What it does:
+
+This line prints out the next three years of competition dates in a bulleted list.
+
+The for loop starts with the current year and goes up to the next two years.
+
+For each year, it creates a date string, converts it to a Date object, and then finds the weekday name.
+
+Each date is printed as a list item (<li>), so you get a neat, readable list of upcoming competition dates.
+
+9) Ensuring It Works for Any Year
+
+By using new Date() and getFullYear(), the code automatically adapts to the current year. This means it doesn’t matter what year it runs in; it will always show the correct year and future dates.*/
+
+
+
+
+
+
+
+
+
+
+  </script>
+</head>
+<body></body>
+</html>
+
+
+
+

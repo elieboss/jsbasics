@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+  <script>
+   
+
+    document.write("<h2>Service Miles Exercise - Table A</h2>");
+
+    document.write("<table border='1'>");
+    document.write("<tr><th>Mileage</th><th>Services</th></tr>");
+
+    for (let i = 3000; i <= 24000; i += 3000) {
+      let service1 = "";
+      let service2 = "";
+
+      if (i % 6000 === 0) {
+        service1 = " Tire Rotation";
+      }
+
+      if (i % 12000 === 0) {
+        service2 = " Brake Inspection";
+      }
+
+      document.write("<tr>");
+      document.write(`<td>${i}</td>`);
+      document.write(`<td>Oil Change${service1}${service2}</td>`);
+      document.write("</tr>");
+    }
+
+    document.write("</table>");
+
+
+
+    document.write("<h2>Service Miles Exercise - Table B</h2>");
+
+    document.write("<table border='1'>");
+    document.write(
+      "<tr><th>Mileage</th><th>Oil Change</th><th>Tire Rotation</th><th>Brake Inspection</th></tr>"
+    );
+
+    for (let i = 3000; i <= 24000; i += 3000) {
+      let oil = "z";
+      let tire = "";
+      let brake = "";
+
+      if (i % 6000 === 0) {
+        tire = "z";
+      }
+
+      if (i % 12000 === 0) {
+        brake = "z";
+      }
+
+      document.write("<tr>");
+      document.write(`<td>${i}</td>`);
+      document.write(`<td>${oil}</td>`);
+      document.write(`<td>${tire}</td>`);
+      document.write(`<td>${brake}</td>`);
+      document.write("</tr>");
+    }
+
+    document.write("</table>");
+  </script>
+</head>
+
+</html>
